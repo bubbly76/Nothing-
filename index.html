@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+
+/* 🌌 Animated Galaxy Background */
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(-45deg, #000000, #0f2027, #203a43, #2c5364);
+    background-size: 500% 500%;
+    animation: galaxyMove 15s ease infinite;
+    color: #f5e6ca;
+    text-align: center;
+    overflow-x: hidden;
+    transition: 2s;
+}
+
+@keyframes galaxyMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 🎬 Cinematic Intro */
+#introScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: gold;
+    font-size: 28px;
+    letter-spacing: 3px;
+    text-align: center;
+    z-index: 1000;
+    animation: fadeOutIntro 4s forwards;
+    animation-delay: 3s;
+}
+
+@keyframes fadeOutIntro {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* ❤️ GIANT GLOWING HEART */
+.heart-bg {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 220px;
+    color: rgba(255, 0, 100, 0.15);
+    animation: pulseHeart 2s infinite ease-in-out;
+    z-index: 0;
+}
+
+@keyframes pulseHeart {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.1); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* ✨ Sparkles */
+.sparkle {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: gold;
+    border-radius: 50%;
+    animation: floatSparkle 15s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatSparkle {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* Title */
+h1 {
+    margin-top: 50px;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: gold;
+    text-shadow: 0 0 25px rgba(255,215,0,0.8);
+}
+
+/* Login */
+.container {
+    margin-top: 150px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, gold, #fff5cc);
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px gold;
+}
+
+/* Love Page */
+#lovePage {
+    display: none;
+    padding: 20px;
+    position: relative;
+}
+
+/* Photo */
+.slideshow {
+    width: 280px;
+    height: 280px;
+    margin: 25px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(255,215,0,0.4);
+    position: relative;
+    z-index: 1;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoomEffect 8s infinite alternate ease-in-out;
+}
+
+@keyframes zoomEffect {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+}
+
+/* Message */
+#loveMessage {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 140px;
+    position: relative;
+    z-index: 1;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎬 Intro Screen -->
+<div id="introScreen">
+    A Message From My Heart ❤️
+</div>
+
+<!-- 🔐 Password Page -->
+<div class="container" id="loginPage">
+    <h2 style="color:gold;">🔐 A Private Message For You</h2>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- 💖 Love Page -->
+<div id="lovePage">
+
+    <!-- ❤️ Giant Heart Background -->
+    <div class="heart-bg">❤️</div>
+
+    <h1>Happy Valentine’s Day Chinna 😘🩷🌹</h1>
+
+    <div class="slideshow">
+        <img id="slideImage" src="photo1.jpg">
+    </div>
+
+    <p id="loveMessage"></p>
+
+    <button onclick="nextSlide()" id="nextBtn">Next</button>
+</div>
+
+<script>
+
+/* 🔐 Password */
+function checkPassword() {
+    let pass = document.getElementById("password").value;
+
+    if(pass === "Timmi") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("lovePage").style.display = "block";
+        startSparkles();
+        typeWriter(messages[current]);
+    } else {
+        alert("Wrong password ❤️");
+    }
+}
+
+/* Images */
+let images = ["photo1.jpg", "photo2.jpg", "photo3.jpg"];
+
+/* Messages */
+let messages = [
+
+"There was a time when you cared for me so much… when I felt like I was your first priority, and honestly, those memories still mean a lot to me 🤍 I’ll never forget how special you made me feel during those days.",
+
+"Things feel different now. Sometimes I don’t understand what changed. But even with confusion and distance, my feelings haven’t disappeared. I still care. I still value you. I still love you ❤️",
+
+"As long as I’m part of your life, I promise to try my best to keep you happy. I don’t know what tomorrow holds. But today, my feelings are pure. No pressure. Just love from my side. I love you ❤️🌹"
+
+];
+
+let current = 0;
+let typingTimeout;
+
+/* Typewriter */
+function typeWriter(text) {
+    let i = 0;
+    let box = document.getElementById("loveMessage");
+    box.innerHTML = "";
+
+    function typing() {
+        if (i < text.length) {
+            box.innerHTML += text.charAt(i);
+            i++;
+            typingTimeout = setTimeout(typing, 20);
+        }
+    }
+    typing();
+}
+
+/* Next */
+function nextSlide() {
+    clearTimeout(typingTimeout);
+    current++;
+
+    if(current < images.length) {
+        document.getElementById("slideImage").src = images[current];
+        typeWriter(messages[current]);
+    } else {
+        document.getElementById("loveMessage").innerHTML =
+        "Whatever tomorrow brings, I just want you to know this — my feelings were never fake, never temporary. They were real, and they are real💓. ~Your beloved Bubbly🫶🏼";
+        document.getElementById("nextBtn").style.display = "none";
+        setTimeout(() => { document.body.style.background = "black"; }, 3000);
+    }
+}
+
+/* Sparkles */
+function startSparkles() {
+    for(let i=0; i<30; i++){
+        let s = document.createElement("div");
+        s.classList.add("sparkle");
+        s.style.left = Math.random()*100 + "vw";
+        s.style.animationDuration = (5 + Math.random()*5) + "s";
+        document.body.appendChild(s);
+    }
+}
+
+</script>
+
+</body>
+</html>
